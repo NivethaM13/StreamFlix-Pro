@@ -1,0 +1,28 @@
+from app.models.user import User
+from app.models.genre import Genre
+from app.models.profile import Profile
+
+from app.models.season import Season
+from app.models.episode import Episode
+
+from app.models.season import Season
+from app.models.episode import Episode
+
+from app.models.watch_history import WatchHistory
+
+from app.models.watchlist import Watchlist
+
+from app.models.subscription_plan import SubscriptionPlan
+
+from app.models.subscription_payment import SubscriptionPayment
+
+from app.models.category import Category
+
+from app.models.content import Content
+
+from app.models.favorite import Favorite
+
+
+from app.models.review import Review
+
+from app.models.notification import Notification

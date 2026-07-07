@@ -1,0 +1,379 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AddProfile from "../pages/user/AddProfile";
+import Home from "../pages/Home";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
+import Profile from "../pages/user/Profile";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import ManagerDashboard from "../pages/manager/ManagerDashboard";
+import UserDashboard from "../pages/user/UserDashboard";
+import EditProfile from "../pages/user/EditProfile";
+import ProtectedRoute from "./ProtectedRoute";
+
+import Analytics from "../pages/admin/Analytics";
+
+import Genres from "../pages/admin/Genres";
+import AddGenre from "../pages/admin/AddGenre";
+import EditGenre from "../pages/admin/EditGenre";
+
+
+import Episodes from "../pages/admin/Episodes";
+import AddEpisode from "../pages/admin/AddEpisode";
+import EditEpisode from "../pages/admin/EditEpisode";
+
+import Users from "../pages/admin/Users";
+
+import Payments from "../pages/admin/Payments";
+
+import UserSubscriptionPlans from "../pages/user/SubscriptionPlans";
+import PaymentHistory from "../pages/user/PaymentHistory";
+import MySubscription from "../pages/user/MySubscription";
+
+import Notifications from "../pages/user/Notifications";
+
+import Contents from "../pages/admin/Contents";
+import AddContent from "../pages/admin/AddContent";
+import EditContent from "../pages/admin/EditContent";
+
+import Watchlist from "../pages/user/Watchlist";
+
+import Seasons from "../pages/admin/Seasons";
+import AddSeason from "../pages/admin/AddSeason";
+import EditSeason from "../pages/admin/EditSeason";
+
+import Categories from "../pages/admin/Categories";
+import AddCategory from "../pages/admin/AddCategory";
+import EditCategory from "../pages/admin/EditCategory";
+
+import MovieDetails from "../pages/user/MovieDetails";
+import Favorites from "../pages/user/Favorites";
+import VideoPlayer from "../pages/user/VideoPlayer";
+
+import SubscriptionPlans from "../pages/admin/SubscriptionPlans";
+import AddSubscriptionPlan from "../pages/admin/AddSubscriptionPlan";
+import EditSubscriptionPlan from "../pages/admin/EditSubscriptionPlan";
+
+function AppRoutes() {
+  return (
+    <BrowserRouter>
+      <Routes>
+
+        {/* Public Routes */}
+
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* User */}
+
+        <Route
+          path="/user"
+          element={
+            <ProtectedRoute allowedRoles={["USER"]}>
+              <UserDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+<Route
+  path="/admin/users"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Users />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/watch/:id"
+  element={<VideoPlayer />}
+/>
+
+<Route
+  path="/admin/analytics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Analytics />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/watchlist"
+  element={<Watchlist />}
+/>
+
+<Route
+  path="/favorites"
+  element={<Favorites />}
+/>
+
+<Route
+  path="/notifications"
+  element={<Notifications />}
+/>
+
+<Route
+  path="/movie/:id"
+  element={<MovieDetails />}
+/>
+
+<Route
+  path="/admin/payments"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Payments />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/admin/seasons"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Seasons />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/seasons/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddSeason />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/seasons/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditSeason />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/episodes"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Episodes />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/episodes/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddEpisode />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/episodes/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditEpisode />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/subscription-plans"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <UserSubscriptionPlans />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/my-subscription"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <MySubscription />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/payment-history"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <PaymentHistory />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/genres"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Genres />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/genres/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddGenre />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/genres/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditGenre />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/contents"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Contents />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/contents/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddContent />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/contents/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditContent />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/admin/categories"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Categories />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/categories/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddCategory />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/categories/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditCategory />
+    </ProtectedRoute>
+  }
+/>
+
+
+        <Route
+  path="/admin/subscription-plans"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <SubscriptionPlans />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/subscription-plans/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddSubscriptionPlan />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/subscription-plans/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditSubscriptionPlan />
+    </ProtectedRoute>
+  }
+/>
+
+
+
+<Route
+  path="/add-profile"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <AddProfile />
+    </ProtectedRoute>
+  }
+/>
+
+
+        {/* Content Manager */}
+
+        <Route
+          path="/manager"
+          element={
+            <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+              <ManagerDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+  path="/profile"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <Profile />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/edit-profile"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <EditProfile />
+    </ProtectedRoute>
+  }
+/>
+
+        {/* Admin */}
+
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={["ADMIN"]}>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default AppRoutes;
