@@ -7,8 +7,17 @@ import {
   deleteSeason,
 } from "../../services/seasonService";
 
+import { useAuth } from "../../context/AuthContext";
+
 function Seasons() {
+  const { user } = useAuth();
+
   const [seasons, setSeasons] = useState([]);
+
+  const basePath =
+    user?.role === "CONTENT_MANAGER"
+      ? "/manager/seasons"
+      : "/admin/seasons";
 
   useEffect(() => {
     loadSeasons();
@@ -47,7 +56,7 @@ function Seasons() {
         </h1>
 
         <Link
-          to="/admin/seasons/add"
+          to={`${basePath}/add`}
           className="bg-red-600 px-5 py-3 rounded-lg hover:bg-red-700"
         >
           + Add Season
@@ -79,7 +88,7 @@ function Seasons() {
             <div className="flex gap-3 mt-6">
 
               <Link
-                to={`/admin/seasons/edit/${season.id}`}
+                to={`${basePath}/edit/${season.id}`}
                 className="flex-1 bg-blue-600 py-2 rounded text-center"
               >
                 Edit

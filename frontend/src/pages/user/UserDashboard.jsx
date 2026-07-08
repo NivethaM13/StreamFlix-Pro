@@ -25,7 +25,7 @@ function UserDashboard() {
           Quick Access
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
           <Link
             to="/profile"
             className="bg-zinc-900 hover:bg-zinc-800 rounded-2xl p-6 text-center transition duration-300 hover:scale-105"
@@ -35,6 +35,16 @@ function UserDashboard() {
               My Profile
             </h3>
           </Link>
+<Link
+  to="/live-tv"
+  className="bg-zinc-900 hover:bg-zinc-800 rounded-2xl p-6 text-center transition duration-300 hover:scale-105"
+>
+  <div className="text-5xl mb-4">📺</div>
+  <h3 className="text-white text-xl font-bold">
+    Live TV
+  </h3>
+</Link>
+
 
           <Link
             to="/subscription-plans"
@@ -63,6 +73,16 @@ function UserDashboard() {
             <div className="text-5xl mb-4">⭐</div>
             <h3 className="text-white text-xl font-bold">
               My Plan
+            </h3>
+          </Link>
+
+          <Link
+            to="/my-downloads"
+            className="bg-zinc-900 hover:bg-zinc-800 rounded-2xl p-6 text-center transition duration-300 hover:scale-105"
+          >
+            <div className="text-5xl mb-4">⬇️</div>
+            <h3 className="text-white text-xl font-bold">
+              My Downloads
             </h3>
           </Link>
         </div>

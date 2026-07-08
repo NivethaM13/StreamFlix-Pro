@@ -85,3 +85,11 @@ def get_average_rating(
     )
 
     return round(avg, 1) if avg else 0
+
+
+
+def get_reviews(db: Session):
+    return (
+        db.query(Review)
+        .all()
+    )

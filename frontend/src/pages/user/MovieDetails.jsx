@@ -5,9 +5,13 @@ import toast from "react-hot-toast";
 import MovieReviews from "../../components/user/MovieReviews";
 
 import { getMovieById } from "../../services/movieService";
+import { addDownload } from "../../services/downloadService";
+import { useAuth } from "../../context/AuthContext";
 
 function MovieDetails() {
   const { id } = useParams();
+
+  const { user } = useAuth();
 
   const [movie, setMovie] = useState(null);
 
@@ -22,6 +26,25 @@ function MovieDetails() {
     } catch (error) {
       console.error(error);
       toast.error("Failed to load movie");
+    }
+  };
+
+  const handleDownload = async () => {
+    if (!user?.id) {
+      toast.error("Please login first");
+      return;
+    }
+
+    try {
+      await addDownload({
+        user_id: user.id,
+        content_id: movie.id,
+      });
+
+      toast.success("Movie added to Downloads");
+    } catch (error) {
+      console.error(error);
+      toast.error("Download failed");
     }
   };
 
@@ -76,7 +99,7 @@ function MovieDetails() {
               </p>
             </div>
 
-            <div className="mt-10 flex gap-4">
+            <div className="mt-10 flex flex-wrap gap-4">
 
               <Link
                 to={`/watch/${movie.id}`}
@@ -84,6 +107,13 @@ function MovieDetails() {
               >
                 ▶ Play Movie
               </Link>
+
+              <button
+                onClick={handleDownload}
+                className="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-xl text-xl font-semibold transition"
+              >
+                ⬇ Download
+              </button>
 
               <Link
                 to="/user"
@@ -98,7 +128,6 @@ function MovieDetails() {
 
         </div>
 
-        {/* Movie Reviews */}
         <MovieReviews contentId={movie.id} />
 
       </div>

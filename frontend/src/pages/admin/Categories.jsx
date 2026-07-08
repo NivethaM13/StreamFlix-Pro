@@ -7,8 +7,17 @@ import {
   deleteCategory,
 } from "../../services/categoryService";
 
+import { useAuth } from "../../context/AuthContext";
+
 function Categories() {
+  const { user } = useAuth();
+
   const [categories, setCategories] = useState([]);
+
+  const basePath =
+    user?.role === "CONTENT_MANAGER"
+      ? "/manager/categories"
+      : "/admin/categories";
 
   useEffect(() => {
     loadCategories();
@@ -45,7 +54,7 @@ function Categories() {
         </h1>
 
         <Link
-          to="/admin/categories/add"
+          to={`${basePath}/add`}
           className="bg-red-600 px-5 py-3 rounded-lg"
         >
           + Add Category
@@ -77,7 +86,7 @@ function Categories() {
 
             <div className="flex gap-3 mt-6">
               <Link
-                to={`/admin/categories/edit/${category.id}`}
+                to={`${basePath}/edit/${category.id}`}
                 className="flex-1 bg-blue-600 py-2 rounded text-center"
               >
                 Edit

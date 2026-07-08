@@ -19,7 +19,10 @@ from app.routes.content_route import (
 from app.routes.recommendation_route import (
     router as recommendation_router,
 )
+from app.models.download import Download
+from app.routes.download_route import router as download_router
 
+from app.models.live_stream_model import LiveStream
 from app.routes.favorite_route import router as favorite_router
 
 from app.routes.season_route import router as season_router
@@ -32,8 +35,12 @@ from app.routes.watch_history_route import router as watch_history_router
 from app.routes.chatbot_route import router as chatbot_router
 from app.routes.watchlist_route import router as watchlist_router
 
-from app.routes.review_route import router as review_router
+from app.models.parental_control_model import ParentalControl
 
+from app.routes.parental_control_route import router as parental_control_router
+
+from app.routes.review_route import router as review_router
+from app.routes.live_stream_route import router as live_stream_router
 from app.routes.auth_route import router as auth_router
 from app.routes.genre_route import router as genre_router
 from app.routes.profile_route import router as profile_router
@@ -74,6 +81,10 @@ app.include_router(recommendation_router)
 app.include_router(chatbot_router)
 app.include_router(favorite_router)
 app.include_router(notification_router)
+app.include_router(download_router)
+
+app.include_router(parental_control_router)
+app.include_router(live_stream_router)
 app.include_router(review_router)
 app.include_router(subscription_plan_router)
 

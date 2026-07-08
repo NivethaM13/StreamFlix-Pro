@@ -7,8 +7,17 @@ import {
   deleteContent,
 } from "../../services/contentService";
 
+import { useAuth } from "../../context/AuthContext";
+
 function Contents() {
+  const { user } = useAuth();
+
   const [contents, setContents] = useState([]);
+
+  const basePath =
+    user?.role === "CONTENT_MANAGER"
+      ? "/manager/contents"
+      : "/admin/contents";
 
   useEffect(() => {
     loadContents();
@@ -45,7 +54,7 @@ function Contents() {
         </h1>
 
         <Link
-          to="/admin/contents/add"
+          to={`${basePath}/add`}
           className="bg-red-600 px-5 py-3 rounded-lg"
         >
           + Add Content
@@ -78,7 +87,7 @@ function Contents() {
 
               <div className="flex gap-3 mt-6">
                 <Link
-                  to={`/admin/contents/edit/${content.id}`}
+                  to={`${basePath}/edit/${content.id}`}
                   className="flex-1 bg-blue-600 py-2 rounded text-center"
                 >
                   Edit

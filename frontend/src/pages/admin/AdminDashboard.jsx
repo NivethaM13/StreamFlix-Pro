@@ -9,52 +9,71 @@ import {
   FaThLarge,
   FaLayerGroup,
   FaPlayCircle,
+  FaBroadcastTower,
+  FaLock,
 } from "react-icons/fa";
 
 function AdminDashboard() {
   const cards = [
-   {
-  title: "Manage Users",
-  icon: <FaUsers size={40} />,
-  link: "/admin/users",
-},
+    {
+      title: "Manage Users",
+      icon: <FaUsers size={40} />,
+      link: "/admin/users",
+    },
 
     {
       title: "Content Management",
       icon: <FaFilm size={40} />,
       link: "/admin/contents",
     },
+
+    {
+      title: "Live TV & Events",
+      icon: <FaBroadcastTower size={40} />,
+      link: "/admin/live-streams",
+    },
+
+    {
+      title: "Parental Controls",
+      icon: <FaLock size={40} />,
+      link: "/admin/parental-controls",
+    },
+
     {
       title: "Season Management",
       icon: <FaLayerGroup size={40} />,
       link: "/admin/seasons",
     },
+
+    {
+      title: "Episode Management",
+      icon: <FaPlayCircle size={40} />,
+      link: "/admin/episodes",
+    },
+
     {
       title: "Genre Management",
       icon: <FaTags size={40} />,
       link: "/admin/genres",
     },
+
     {
       title: "Category Management",
       icon: <FaThLarge size={40} />,
       link: "/admin/categories",
     },
+
     {
       title: "Subscription Plans",
       icon: <FaCreditCard size={40} />,
       link: "/admin/subscription-plans",
     },
+
     {
       title: "Payments",
       icon: <FaMoneyBillWave size={40} />,
       link: "/admin/payments",
     },
-
-    {
-  title: "Episode Management",
-  icon: <FaPlayCircle size={40} />,
-  link: "/admin/episodes",
-},
 
     {
       title: "Analytics",

@@ -92,3 +92,11 @@ def average_rating(
             db,
         )
     }
+
+
+
+@router.get("/", response_model=list[ReviewResponse])
+def get_all_reviews(
+    db: Session = Depends(get_db),
+):
+    return get_reviews(db)

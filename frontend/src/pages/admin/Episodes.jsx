@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -8,8 +7,17 @@ import {
   deleteEpisode,
 } from "../../services/episodeService";
 
+import { useAuth } from "../../context/AuthContext";
+
 function Episodes() {
+  const { user } = useAuth();
+
   const [episodes, setEpisodes] = useState([]);
+
+  const basePath =
+    user?.role === "CONTENT_MANAGER"
+      ? "/manager/episodes"
+      : "/admin/episodes";
 
   useEffect(() => {
     loadEpisodes();
@@ -46,7 +54,7 @@ function Episodes() {
         </h1>
 
         <Link
-          to="/admin/episodes/add"
+          to={`${basePath}/add`}
           className="bg-red-600 px-5 py-3 rounded-lg hover:bg-red-700"
         >
           + Add Episode
@@ -73,7 +81,7 @@ function Episodes() {
 
             <div className="flex gap-3 mt-6">
               <Link
-                to={`/admin/episodes/edit/${episode.id}`}
+                to={`${basePath}/edit/${episode.id}`}
                 className="flex-1 bg-blue-600 py-2 rounded text-center"
               >
                 Edit

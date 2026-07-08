@@ -6,9 +6,15 @@ export const addReview = async (data) => {
   return response.data;
 };
 
-// Get Reviews
+// Get Reviews for One Movie
 export const getReviews = async (contentId) => {
   const response = await api.get(`/reviews/${contentId}`);
+  return response.data;
+};
+
+// Get All Reviews (Manager/Admin)
+export const getAllReviews = async () => {
+  const response = await api.get("/reviews/");
   return response.data;
 };
 

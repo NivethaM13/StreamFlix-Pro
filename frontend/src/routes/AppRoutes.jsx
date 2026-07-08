@@ -10,7 +10,15 @@ import UserDashboard from "../pages/user/UserDashboard";
 import EditProfile from "../pages/user/EditProfile";
 import ProtectedRoute from "./ProtectedRoute";
 
+import ManagerReviews from "../pages/manager/ManagerReviews";
+import LiveTV from "../pages/user/LiveTV";
 import Analytics from "../pages/admin/Analytics";
+
+import ParentalControls from "../pages/parental/ParentalControls";
+import AddParentalControl from "../pages/parental/AddParentalControl";
+import EditParentalControl from "../pages/parental/EditParentalControl";
+
+
 
 import Genres from "../pages/admin/Genres";
 import AddGenre from "../pages/admin/AddGenre";
@@ -25,11 +33,18 @@ import Users from "../pages/admin/Users";
 
 import Payments from "../pages/admin/Payments";
 
+import LiveStreams from "../pages/live/LiveStreams";
+import AddLiveStream from "../pages/live/AddLiveStream";
+import EditLiveStream from "../pages/live/EditLiveStream";
+
 import UserSubscriptionPlans from "../pages/user/SubscriptionPlans";
 import PaymentHistory from "../pages/user/PaymentHistory";
 import MySubscription from "../pages/user/MySubscription";
 
 import Notifications from "../pages/user/Notifications";
+
+import MyDownloads from "../pages/user/MyDownloads";
+
 
 import Contents from "../pages/admin/Contents";
 import AddContent from "../pages/admin/AddContent";
@@ -113,6 +128,11 @@ function AppRoutes() {
 />
 
 <Route
+  path="/my-downloads"
+  element={<MyDownloads />}
+/>
+
+<Route
   path="/movie/:id"
   element={<MovieDetails />}
 />
@@ -126,6 +146,72 @@ function AppRoutes() {
   }
 />
 
+
+<Route
+  path="/admin/parental-controls"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <ParentalControls />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/parental-controls/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddParentalControl />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/parental-controls/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditParentalControl />
+    </ProtectedRoute>
+  }
+/>
+
+
+
+
+<Route
+  path="/manager/live-streams"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <LiveStreams />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/live-streams/add"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <AddLiveStream />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/live-streams/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <EditLiveStream />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/live-tv"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <LiveTV />
+    </ProtectedRoute>
+  }
+/>
 
 <Route
   path="/admin/seasons"
@@ -263,6 +349,32 @@ function AppRoutes() {
   }
 />
 
+<Route
+  path="/admin/live-streams"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <LiveStreams />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/live-streams/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddLiveStream />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/live-streams/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditLiveStream />
+    </ProtectedRoute>
+  }
+/>
 
 <Route
   path="/admin/categories"
@@ -278,6 +390,14 @@ function AppRoutes() {
   element={
     <ProtectedRoute allowedRoles={["ADMIN"]}>
       <AddCategory />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/manager/reviews"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <ManagerReviews />
     </ProtectedRoute>
   }
 />
@@ -341,6 +461,144 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
+
+
+        <Route
+  path="/manager/contents"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <Contents />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/contents/add"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <AddContent />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/contents/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <EditContent />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/categories"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <Categories />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/categories/add"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <AddCategory />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/categories/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <EditCategory />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/genres"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <Genres />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/genres/add"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <AddGenre />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/genres/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <EditGenre />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/seasons"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <Seasons />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/seasons/add"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <AddSeason />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/seasons/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <EditSeason />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/episodes"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <Episodes />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/episodes/add"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <AddEpisode />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/manager/episodes/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["CONTENT_MANAGER"]}>
+      <EditEpisode />
+    </ProtectedRoute>
+  }
+/>
+
+
 
         <Route
   path="/profile"
