@@ -18,7 +18,11 @@ import ParentalControls from "../pages/parental/ParentalControls";
 import AddParentalControl from "../pages/parental/AddParentalControl";
 import EditParentalControl from "../pages/parental/EditParentalControl";
 
+import Languages from "../pages/language/Languages";
+import AddLanguage from "../pages/language/AddLanguage";
+import EditLanguage from "../pages/language/EditLanguage";
 
+import AnalyticsDashboard from "../pages/admin/contentAnalytics/AnalyticsDashboard";
 
 import Genres from "../pages/admin/Genres";
 import AddGenre from "../pages/admin/AddGenre";
@@ -146,6 +150,15 @@ function AppRoutes() {
   }
 />
 
+<Route
+  path="/admin/content-analytics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AnalyticsDashboard />
+    </ProtectedRoute>
+  }
+/>
+
 
 <Route
   path="/admin/parental-controls"
@@ -175,7 +188,32 @@ function AppRoutes() {
 />
 
 
+<Route
+  path="/admin/languages"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Languages />
+    </ProtectedRoute>
+  }
+/>
 
+<Route
+  path="/admin/languages/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddLanguage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/languages/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditLanguage />
+    </ProtectedRoute>
+  }
+/>
 
 <Route
   path="/manager/live-streams"

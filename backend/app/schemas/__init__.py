@@ -10,3 +10,9 @@ from .parental_control_schema import (
     ParentalControlUpdate,
     ParentalControlResponse,
 )
+
+from .language_schema import (
+    LanguageCreate,
+    LanguageUpdate,
+    LanguageResponse,
+)

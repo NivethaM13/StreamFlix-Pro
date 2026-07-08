@@ -37,12 +37,19 @@ from app.routes.watchlist_route import router as watchlist_router
 
 from app.models.parental_control_model import ParentalControl
 
+from app.models.content_analytics_model import ContentAnalytics
+
+from app.routes.content_analytics_route import router as content_analytics_router
+
 from app.routes.parental_control_route import router as parental_control_router
+
+from app.models.language_model import Language
 
 from app.routes.review_route import router as review_router
 from app.routes.live_stream_route import router as live_stream_router
 from app.routes.auth_route import router as auth_router
 from app.routes.genre_route import router as genre_router
+from app.routes.language_route import router as language_router
 from app.routes.profile_route import router as profile_router
 
 
@@ -79,10 +86,14 @@ app.include_router(content_router)
 app.include_router(watchlist_router)
 app.include_router(recommendation_router)
 app.include_router(chatbot_router)
+
+app.include_router(language_router)
 app.include_router(favorite_router)
 app.include_router(notification_router)
 app.include_router(download_router)
 
+
+app.include_router(content_analytics_router)
 app.include_router(parental_control_router)
 app.include_router(live_stream_router)
 app.include_router(review_router)

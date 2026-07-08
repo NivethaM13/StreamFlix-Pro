@@ -11,6 +11,7 @@ import {
   FaPlayCircle,
   FaBroadcastTower,
   FaLock,
+  FaLanguage,
 } from "react-icons/fa";
 
 function AdminDashboard() {
@@ -50,6 +51,18 @@ function AdminDashboard() {
       icon: <FaPlayCircle size={40} />,
       link: "/admin/episodes",
     },
+
+    {
+  title: "Language Management",
+  icon: <FaLanguage size={40} />,
+  link: "/admin/languages",
+},
+
+{
+  title: "Content Analytics",
+  icon: <FaChartBar size={40} />,
+  link: "/admin/content-analytics",
+},
 
     {
       title: "Genre Management",

@@ -1,11 +1,17 @@
 import { Link, useNavigate } from "react-router-dom";
 import { FaUserCircle, FaBell } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
+import LanguageSelector from "../LanguageSelector";
+
 import { useEffect, useState } from "react";
+
 import { getUnreadCount } from "../../services/notificationService";
 
 function DashboardNavbar() {
   const { user, logout } = useAuth();
+  const { t } = useLanguage();
+
   const navigate = useNavigate();
 
   const [unreadCount, setUnreadCount] = useState(0);
@@ -46,21 +52,21 @@ function DashboardNavbar() {
           to="/user"
           className="text-white hover:text-red-500"
         >
-          Home
+          {t.home}
         </Link>
 
         <Link
           to="/watchlist"
           className="text-white hover:text-red-500"
         >
-          ❤️ My Watchlist
+          ❤️ {t.watchlist}
         </Link>
 
         <Link
           to="/profile"
           className="text-white hover:text-red-500"
         >
-          My Profile
+          {t.profile}
         </Link>
 
         <Link
@@ -76,6 +82,9 @@ function DashboardNavbar() {
           )}
         </Link>
 
+        {/* Language Selector */}
+        <LanguageSelector />
+
         <div className="flex items-center gap-2 text-white">
           <FaUserCircle size={28} />
           <span>{user?.full_name}</span>
@@ -85,7 +94,7 @@ function DashboardNavbar() {
           onClick={handleLogout}
           className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg"
         >
-          Logout
+          {t.logout}
         </button>
 
       </div>

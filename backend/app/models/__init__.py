@@ -33,3 +33,7 @@ from app.models.download import Download
 from .live_stream_model import LiveStream
 
 from .parental_control_model import ParentalControl
+
+from .language_model import Language
+
+from .content_analytics_model import ContentAnalytics
