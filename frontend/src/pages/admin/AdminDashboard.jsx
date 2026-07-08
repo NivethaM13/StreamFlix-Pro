@@ -64,6 +64,12 @@ function AdminDashboard() {
   link: "/admin/content-analytics",
 },
 
+{
+  title: "Dashboard Statistics",
+  icon: <FaChartBar size={40} />,
+  link: "/admin/dashboard-statistics",
+},
+
     {
       title: "Genre Management",
       icon: <FaTags size={40} />,

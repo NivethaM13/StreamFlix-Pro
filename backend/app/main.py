@@ -16,6 +16,10 @@ from app.routes.content_route import (
     router as content_router,
 )
 
+from app.routes.dashboard_route import (
+    router as dashboard_router,
+)
+
 from app.routes.recommendation_route import (
     router as recommendation_router,
 )
@@ -92,7 +96,7 @@ app.include_router(favorite_router)
 app.include_router(notification_router)
 app.include_router(download_router)
 
-
+app.include_router(dashboard_router)
 app.include_router(content_analytics_router)
 app.include_router(parental_control_router)
 app.include_router(live_stream_router)

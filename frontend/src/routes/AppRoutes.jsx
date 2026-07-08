@@ -50,6 +50,8 @@ import Notifications from "../pages/user/Notifications";
 import MyDownloads from "../pages/user/MyDownloads";
 
 
+import DashboardStatistics from "../pages/admin/DashboardStatistics";
+
 import Contents from "../pages/admin/Contents";
 import AddContent from "../pages/admin/AddContent";
 import EditContent from "../pages/admin/EditContent";
@@ -155,6 +157,15 @@ function AppRoutes() {
   element={
     <ProtectedRoute allowedRoles={["ADMIN"]}>
       <AnalyticsDashboard />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/dashboard-statistics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <DashboardStatistics />
     </ProtectedRoute>
   }
 />
