@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { FaFileExport } from "react-icons/fa";
+import { FaTicketAlt } from "react-icons/fa";
 import {
   FaUsers,
   FaFilm,
@@ -65,9 +67,21 @@ function AdminDashboard() {
 },
 
 {
+  title: "Coupons",
+  icon: <FaTicketAlt size={40} />,
+  link: "/admin/coupons",
+},
+
+{
   title: "Dashboard Statistics",
   icon: <FaChartBar size={40} />,
   link: "/admin/dashboard-statistics",
+},
+
+{
+  title: "Reports & Export",
+  icon: <FaFileExport size={40} />,
+  link: "/admin/reports",
 },
 
     {

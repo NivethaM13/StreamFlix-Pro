@@ -37,3 +37,5 @@ from .parental_control_model import ParentalControl
 from .language_model import Language
 
 from .content_analytics_model import ContentAnalytics
+
+from app.models.coupon import Coupon

@@ -28,6 +28,10 @@ import Genres from "../pages/admin/Genres";
 import AddGenre from "../pages/admin/AddGenre";
 import EditGenre from "../pages/admin/EditGenre";
 
+import CouponList from "../pages/admin/coupons/CouponList";
+import AddCoupon from "../pages/admin/coupons/AddCoupon";
+import EditCoupon from "../pages/admin/coupons/EditCoupon";
+
 
 import Episodes from "../pages/admin/Episodes";
 import AddEpisode from "../pages/admin/AddEpisode";
@@ -51,6 +55,8 @@ import MyDownloads from "../pages/user/MyDownloads";
 
 
 import DashboardStatistics from "../pages/admin/DashboardStatistics";
+
+import Reports from "../pages/admin/Reports";
 
 import Contents from "../pages/admin/Contents";
 import AddContent from "../pages/admin/AddContent";
@@ -198,6 +204,42 @@ function AppRoutes() {
   }
 />
 
+
+<Route
+  path="/admin/reports"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <Reports />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/coupons"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <CouponList />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/coupons/add"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AddCoupon />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/coupons/edit/:id"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EditCoupon />
+    </ProtectedRoute>
+  }
+/>
 
 <Route
   path="/admin/languages"

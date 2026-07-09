@@ -20,6 +20,8 @@ from app.routes.dashboard_route import (
     router as dashboard_router,
 )
 
+from app.routes.report_route import router as report_router
+
 from app.routes.recommendation_route import (
     router as recommendation_router,
 )
@@ -35,6 +37,10 @@ from app.routes.category_route import (
     router as category_router,
 )
 
+from app.models.coupon import Coupon
+
+from app.routes.coupon_route import router as coupon_router
+
 from app.routes.watch_history_route import router as watch_history_router
 from app.routes.chatbot_route import router as chatbot_router
 from app.routes.watchlist_route import router as watchlist_router
@@ -46,6 +52,8 @@ from app.models.content_analytics_model import ContentAnalytics
 from app.routes.content_analytics_route import router as content_analytics_router
 
 from app.routes.parental_control_route import router as parental_control_router
+
+from app.config.database import Base, engine
 
 from app.models.language_model import Language
 
@@ -90,7 +98,7 @@ app.include_router(content_router)
 app.include_router(watchlist_router)
 app.include_router(recommendation_router)
 app.include_router(chatbot_router)
-
+app.include_router(coupon_router)
 app.include_router(language_router)
 app.include_router(favorite_router)
 app.include_router(notification_router)
