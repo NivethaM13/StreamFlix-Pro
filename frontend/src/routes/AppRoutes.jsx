@@ -50,7 +50,7 @@ import PaymentHistory from "../pages/user/PaymentHistory";
 import MySubscription from "../pages/user/MySubscription";
 
 import Notifications from "../pages/user/Notifications";
-
+import AuditLogs from "../pages/admin/AuditLogs";
 import MyDownloads from "../pages/user/MyDownloads";
 
 
@@ -172,6 +172,15 @@ function AppRoutes() {
   element={
     <ProtectedRoute allowedRoles={["ADMIN"]}>
       <DashboardStatistics />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/audit-logs"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AuditLogs />
     </ProtectedRoute>
   }
 />

@@ -39,3 +39,5 @@ from .language_model import Language
 from .content_analytics_model import ContentAnalytics
 
 from app.models.coupon import Coupon
+
+from app.models.audit_log import AuditLog

@@ -62,6 +62,10 @@ from app.routes.live_stream_route import router as live_stream_router
 from app.routes.auth_route import router as auth_router
 from app.routes.genre_route import router as genre_router
 from app.routes.language_route import router as language_router
+
+from app.models.audit_log import AuditLog
+
+from app.routes.audit_log_route import router as audit_log_router
 from app.routes.profile_route import router as profile_router
 
 
@@ -103,7 +107,7 @@ app.include_router(language_router)
 app.include_router(favorite_router)
 app.include_router(notification_router)
 app.include_router(download_router)
-
+app.include_router(audit_log_router)
 app.include_router(dashboard_router)
 app.include_router(content_analytics_router)
 app.include_router(parental_control_router)
