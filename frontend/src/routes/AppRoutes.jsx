@@ -58,6 +58,11 @@ import DashboardStatistics from "../pages/admin/DashboardStatistics";
 
 import Reports from "../pages/admin/Reports";
 
+import AdminLayout from "../layouts/AdminLayout";
+import UserLayout from "../layouts/UserLayout";
+import ManagerLayout from "../layouts/ManagerLayout";
+
+
 import Contents from "../pages/admin/Contents";
 import AddContent from "../pages/admin/AddContent";
 import EditContent from "../pages/admin/EditContent";
@@ -742,16 +747,60 @@ function AppRoutes() {
 />
 
         {/* Admin */}
+<Route
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AdminLayout />
+    </ProtectedRoute>
+  }
+>
 
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute allowedRoles={["ADMIN"]}>
-              <AdminDashboard />
-            </ProtectedRoute>
-          }
-        />
+  <Route
+    path="/admin"
+    element={<AdminDashboard />}
+  />
 
+  <Route
+    path="/admin/users"
+    element={<Users />}
+  />
+
+  <Route
+    path="/admin/analytics"
+    element={<Analytics />}
+  />
+
+  <Route
+    path="/admin/content-analytics"
+    element={<AnalyticsDashboard />}
+  />
+
+  <Route
+    path="/admin/dashboard-statistics"
+    element={<DashboardStatistics />}
+  />
+
+  <Route
+    path="/admin/audit-logs"
+    element={<AuditLogs />}
+  />
+
+  <Route
+    path="/admin/streaming-analytics"
+    element={<StreamingAnalytics />}
+  />
+
+  <Route
+    path="/admin/reports"
+    element={<Reports />}
+  />
+
+  <Route
+    path="/admin/ai-recommendations"
+    element={<AIRecommendations />}
+  />
+
+</Route>
       </Routes>
     </BrowserRouter>
   );
