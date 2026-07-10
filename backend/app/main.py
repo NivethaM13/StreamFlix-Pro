@@ -49,9 +49,20 @@ from app.models.parental_control_model import ParentalControl
 
 from app.models.content_analytics_model import ContentAnalytics
 
+from app.models.ai_recommendation import AIRecommendation
+
+from app.routes.ai_recommendation_route import (
+    router as ai_recommendation_router,
+)
+
 from app.routes.content_analytics_route import router as content_analytics_router
 
 from app.routes.parental_control_route import router as parental_control_router
+from app.models.streaming_analytics import StreamingAnalytics
+
+from app.routes.streaming_analytics_route import (
+    router as streaming_analytics_router,
+)
 
 from app.config.database import Base, engine
 
@@ -112,6 +123,8 @@ app.include_router(dashboard_router)
 app.include_router(content_analytics_router)
 app.include_router(parental_control_router)
 app.include_router(live_stream_router)
+app.include_router(ai_recommendation_router)
+app.include_router(streaming_analytics_router)
 app.include_router(review_router)
 app.include_router(subscription_plan_router)
 

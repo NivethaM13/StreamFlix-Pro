@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { FaFileExport } from "react-icons/fa";
 import { FaTicketAlt } from "react-icons/fa";
 import { FaShieldAlt } from "react-icons/fa";
+import { FaVideo } from "react-icons/fa";
+import { FaRobot } from "react-icons/fa";
 import {
   FaUsers,
   FaFilm,
@@ -59,6 +61,18 @@ function AdminDashboard() {
   title: "Language Management",
   icon: <FaLanguage size={40} />,
   link: "/admin/languages",
+},
+
+{
+  title: "Streaming Analytics",
+  icon: <FaVideo size={40} />,
+  link: "/admin/streaming-analytics",
+},
+
+{
+  title: "AI Recommendations",
+  icon: <FaRobot size={40} />,
+  link: "/admin/ai-recommendations",
 },
 
 {

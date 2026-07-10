@@ -41,3 +41,7 @@ from .content_analytics_model import ContentAnalytics
 from app.models.coupon import Coupon
 
 from app.models.audit_log import AuditLog
+
+from app.models.streaming_analytics import StreamingAnalytics
+
+from app.models.ai_recommendation import AIRecommendation

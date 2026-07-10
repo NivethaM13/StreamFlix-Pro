@@ -76,6 +76,10 @@ import MovieDetails from "../pages/user/MovieDetails";
 import Favorites from "../pages/user/Favorites";
 import VideoPlayer from "../pages/user/VideoPlayer";
 
+import StreamingAnalytics from "../pages/admin/StreamingAnalytics";
+
+import AIRecommendations from "../pages/admin/AIRecommendations";
+
 import SubscriptionPlans from "../pages/admin/SubscriptionPlans";
 import AddSubscriptionPlan from "../pages/admin/AddSubscriptionPlan";
 import EditSubscriptionPlan from "../pages/admin/EditSubscriptionPlan";
@@ -157,6 +161,15 @@ function AppRoutes() {
     </ProtectedRoute>
   }
 />
+<Route
+  path="/admin/ai-recommendations"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AIRecommendations />
+    </ProtectedRoute>
+  }
+/>
+
 
 <Route
   path="/admin/content-analytics"
@@ -181,6 +194,16 @@ function AppRoutes() {
   element={
     <ProtectedRoute allowedRoles={["ADMIN"]}>
       <AuditLogs />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/admin/streaming-analytics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <StreamingAnalytics />
     </ProtectedRoute>
   }
 />
