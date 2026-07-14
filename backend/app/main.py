@@ -64,7 +64,91 @@ from app.routes.streaming_analytics_route import (
     router as streaming_analytics_router,
 )
 
+from app.routes.subscription_dashboard_route import (
+    router as subscription_dashboard_router,
+)
+
+from app.models.device import Device
+
+from app.routes.device_route import router as device_router
+
 from app.config.database import Base, engine
+from app.models.watch_sync import WatchSync
+
+from app.routes.watch_sync_route import (
+    router as watch_sync_router,
+)
+
+
+
+from app.routes.premium_content_route import (
+    router as premium_content_router,
+)
+
+from app.models.advertisement import Advertisement
+
+
+from app.routes.advertisement_route import (
+    router as advertisement_router,
+)
+
+from app.routes.content_scheduler_route import (
+    router as content_scheduler_router,
+)
+
+from app.models.collection import Collection
+from app.models.collection_item import CollectionItem
+
+from app.models.social_share import SocialShare
+
+from app.routes.social_share_route import (
+    router as social_share_router,
+)
+
+
+
+from app.routes.collection_route import (
+    router as collection_router,
+)
+
+from app.routes.collection_item_route import (
+    router as collection_item_router,
+)
+
+from app.routes.personalized_home_route import (
+    router as personalized_home_router,
+)
+
+from app.models.search_history import SearchHistory
+
+from app.routes.search_route import router as search_router
+
+from app.models.content_scheduler import ContentScheduler
+from app.models.watch_party import WatchParty
+
+from app.routes.watch_party_route import (
+    router as watch_party_router,
+)
+
+from app.models.notification_preference import NotificationPreference
+
+
+from app.routes.notification_preference_route import (
+    router as notification_preference_router,
+)
+
+from app.models.audio_subtitle import AudioSubtitle
+
+
+from app.routes.audio_subtitle_route import (
+    router as audio_subtitle_router,
+)
+
+from app.models.achievement import Achievement
+
+from app.routes.achievement_route import (
+    router as achievement_router,
+)
 
 from app.models.language_model import Language
 
@@ -73,6 +157,11 @@ from app.routes.live_stream_route import router as live_stream_router
 from app.routes.auth_route import router as auth_router
 from app.routes.genre_route import router as genre_router
 from app.routes.language_route import router as language_router
+from app.models.trailer import Trailer
+
+from app.routes.trailer_route import (
+    router as trailer_router,
+)
 
 from app.models.audit_log import AuditLog
 
@@ -118,13 +207,33 @@ app.include_router(language_router)
 app.include_router(favorite_router)
 app.include_router(notification_router)
 app.include_router(download_router)
+app.include_router(advertisement_router)
+app.include_router(trailer_router)
+app.include_router(watch_party_router)
+app.include_router(premium_content_router)
 app.include_router(audit_log_router)
+app.include_router(achievement_router)
+app.include_router(social_share_router)
 app.include_router(dashboard_router)
+
+
+app.include_router(audio_subtitle_router)
+app.include_router(notification_preference_router)
+app.include_router(personalized_home_router)
+app.include_router(collection_router)
+app.include_router(collection_item_router)
+app.include_router(watch_sync_router)
+app.include_router(device_router)
+app.include_router(content_scheduler_router)
+app.include_router(search_router)
 app.include_router(content_analytics_router)
 app.include_router(parental_control_router)
 app.include_router(live_stream_router)
 app.include_router(ai_recommendation_router)
+app.include_router(subscription_dashboard_router)
 app.include_router(streaming_analytics_router)
+
+
 app.include_router(review_router)
 app.include_router(subscription_plan_router)
 

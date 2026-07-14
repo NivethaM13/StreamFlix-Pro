@@ -18,8 +18,7 @@ function AdminNavbar() {
         StreamFlix Pro
       </h1>
 
-      <div className="flex gap-4">
-
+      <div className="flex gap-4 items-center">
         <Link
           to="/admin"
           className="bg-blue-600 px-4 py-2 rounded"
@@ -27,6 +26,38 @@ function AdminNavbar() {
           <FaHome className="inline mr-2" />
           Home
         </Link>
+
+
+        <Link
+  to="/admin/content-scheduler"
+  className="bg-purple-600 px-4 py-2 rounded hover:bg-purple-700"
+>
+  📅 Content Scheduler
+</Link>
+
+<Link
+  to="/admin/trailers"
+  className="bg-green-600 px-4 py-2 rounded hover:bg-green-700"
+>
+  🎬 Trailer Management
+</Link>
+
+<Link
+  to="/admin/advertisements"
+  className="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded"
+>
+  📢 Advertisements
+</Link>
+
+
+<Link
+  to="/admin/audio-subtitles"
+  className="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded"
+>
+  🌍 Audio & Subtitles
+</Link>
+
+
 
         <button
           onClick={() => navigate(-1)}

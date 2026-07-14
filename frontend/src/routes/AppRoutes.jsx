@@ -9,7 +9,11 @@ import ManagerDashboard from "../pages/manager/ManagerDashboard";
 import UserDashboard from "../pages/user/UserDashboard";
 import EditProfile from "../pages/user/EditProfile";
 import ProtectedRoute from "./ProtectedRoute";
+import MyCollections from "../pages/user/MyCollections";
+import ContentScheduler from "../pages/admin/ContentScheduler";
 
+import PremiumContent from "../pages/user/PremiumContent";
+import ContinueWatching from "../pages/user/ContinueWatching";
 import ManagerReviews from "../pages/manager/ManagerReviews";
 import LiveTV from "../pages/user/LiveTV";
 import Analytics from "../pages/admin/Analytics";
@@ -69,6 +73,14 @@ import EditContent from "../pages/admin/EditContent";
 
 import Watchlist from "../pages/user/Watchlist";
 
+import PersonalizedHome from "../pages/user/PersonalizedHome";
+
+import SmartSearch from "../pages/user/SmartSearch";
+
+import WatchParty from "../pages/user/WatchParty";
+
+import AudioSubtitleManagement from "../pages/admin/AudioSubtitleManagement";
+
 import Seasons from "../pages/admin/Seasons";
 import AddSeason from "../pages/admin/AddSeason";
 import EditSeason from "../pages/admin/EditSeason";
@@ -77,11 +89,23 @@ import Categories from "../pages/admin/Categories";
 import AddCategory from "../pages/admin/AddCategory";
 import EditCategory from "../pages/admin/EditCategory";
 
+import SubscriptionDashboard from "../pages/user/SubscriptionDashboard";
+
+import DeviceManagement from "../pages/user/DeviceManagement";
+
 import MovieDetails from "../pages/user/MovieDetails";
 import Favorites from "../pages/user/Favorites";
 import VideoPlayer from "../pages/user/VideoPlayer";
 
 import StreamingAnalytics from "../pages/admin/StreamingAnalytics";
+
+import TrailerManagement from "../pages/admin/TrailerManagement";
+import AdvertisementManagement from "../pages/admin/AdvertisementManagement";
+
+import NotificationPreferences from "../pages/user/NotificationPreferences";
+import SocialSharing from "../pages/user/SocialSharing";
+
+import AchievementDashboard from "../pages/user/AchievementDashboard";
 
 import AIRecommendations from "../pages/admin/AIRecommendations";
 
@@ -177,10 +201,150 @@ function AppRoutes() {
 
 
 <Route
+  path="/notification-preferences"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <NotificationPreferences />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/audio-subtitles"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AudioSubtitleManagement />
+    </ProtectedRoute>
+  }
+/>
+
+
+
+<Route
+  path="/subscription-dashboard"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <SubscriptionDashboard />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
   path="/admin/content-analytics"
   element={
     <ProtectedRoute allowedRoles={["ADMIN"]}>
       <AnalyticsDashboard />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/premium-content"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <PremiumContent />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/admin/trailers"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <TrailerManagement />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/advertisements"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AdvertisementManagement />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/smart-search"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <SmartSearch />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/content-scheduler"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <ContentScheduler />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/watch-party"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <WatchParty />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/social-sharing"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <SocialSharing />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/devices"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <DeviceManagement />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/continue-watching"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <ContinueWatching />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/my-collections"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <MyCollections />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/achievements"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <AchievementDashboard />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/personalized-home"
+  element={
+    <ProtectedRoute allowedRoles={["USER"]}>
+      <PersonalizedHome />
     </ProtectedRoute>
   }
 />

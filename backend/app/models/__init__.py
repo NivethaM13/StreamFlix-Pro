@@ -44,4 +44,29 @@ from app.models.audit_log import AuditLog
 
 from app.models.streaming_analytics import StreamingAnalytics
 
+from app.models.device import Device
+
+from app.models.watch_sync import WatchSync
+
+from app.models.collection import Collection
+from app.models.collection_item import CollectionItem
+
+from app.models.search_history import SearchHistory
+
+from app.models.content_scheduler import ContentScheduler
+
+from app.models.trailer import Trailer
+
+from app.models.advertisement import Advertisement
+
+from app.models.watch_party import WatchParty
+
+from app.models.social_share import SocialShare
+
+from app.models.achievement import Achievement
+
+from app.models.notification_preference import NotificationPreference
+
+from app.models.audio_subtitle import AudioSubtitle
+
 from app.models.ai_recommendation import AIRecommendation

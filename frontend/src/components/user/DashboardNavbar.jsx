@@ -10,6 +10,8 @@ import { getUnreadCount } from "../../services/notificationService";
 
 function DashboardNavbar() {
   const { user, logout } = useAuth();
+
+  console.log("User:", user);
   const { t } = useLanguage();
 
   const navigate = useNavigate();
@@ -46,7 +48,7 @@ function DashboardNavbar() {
         StreamFlix Pro
       </Link>
 
-      <div className="flex items-center gap-6">
+    <div className="flex items-center gap-6 overflow-x-auto whitespace-nowrap scrollbar-hide">
 
         <Link
           to="/user"
@@ -68,7 +70,91 @@ function DashboardNavbar() {
         >
           {t.profile}
         </Link>
+<Link
+  to="/subscription-dashboard"
+  className="text-white hover:text-red-500"
+>
+  Subscription
+</Link>
 
+<Link
+  to="/devices"
+  className="text-white hover:text-red-500"
+>
+  Devices
+</Link>
+
+<Link
+  to="/continue-watching"
+  className="text-white hover:text-red-500"
+>
+  Continue Watching
+</Link>
+
+
+
+<Link
+  to="/my-collections"
+  className="text-white hover:text-red-500"
+>
+  My Collections
+</Link>
+
+<Link
+  to="/smart-search"
+  className="text-white hover:text-red-500"
+>
+  Smart Search
+</Link>
+
+
+<Link
+  to="/watch-party"
+  className="text-white hover:text-red-500"
+>
+  Watch Party
+</Link>
+
+
+<Link
+  to="/achievements"
+  className="text-white hover:text-yellow-400"
+>
+  🏆 Achievements
+</Link>
+
+
+<Link
+  to="/notification-preferences"
+  className="text-white hover:text-red-500"
+>
+  Notification Settings
+</Link>
+
+
+<Link
+  to="/social-sharing"
+  className="text-white hover:text-red-500"
+>
+  Share
+</Link>
+
+
+
+
+<Link
+  to="/premium-content"
+  className="text-white hover:text-yellow-400"
+>
+  Premium
+</Link>
+
+<Link
+  to="/personalized-home"
+  className="text-white hover:text-red-500"
+>
+  AI Home
+</Link>
         <Link
           to="/notifications"
           className="relative text-white hover:text-red-500"

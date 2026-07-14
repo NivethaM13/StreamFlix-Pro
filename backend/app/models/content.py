@@ -10,6 +10,8 @@ from sqlalchemy import (
 from sqlalchemy.orm import relationship
 from datetime import datetime
 
+from sqlalchemy import Boolean, Integer
+
 from app.config.database import Base
 
 
@@ -67,3 +69,7 @@ class Content(Base):
     category = relationship("Category")
 
     genre = relationship("Genre")
+
+    is_premium = Column(Boolean, default=False)
+
+preview_duration = Column(Integer, default=60)

@@ -77,3 +77,11 @@ class SubscriptionPayment(Base):
         "SubscriptionPlan",
         backref="subscription_payments",
     )
+
+    auto_renew = Column(Boolean, default=True)
+
+    cancelled = Column(Boolean, default=False)
+
+    subscription_start = Column(DateTime)
+
+    subscription_end = Column(DateTime)
