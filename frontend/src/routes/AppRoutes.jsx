@@ -81,6 +81,8 @@ import WatchParty from "../pages/user/WatchParty";
 
 import AudioSubtitleManagement from "../pages/admin/AudioSubtitleManagement";
 
+import LiveStreamingAnalytics from "../pages/admin/LiveStreamingAnalytics";
+
 import Seasons from "../pages/admin/Seasons";
 import AddSeason from "../pages/admin/AddSeason";
 import EditSeason from "../pages/admin/EditSeason";
@@ -199,6 +201,15 @@ function AppRoutes() {
   }
 />
 
+
+<Route
+  path="/admin/live-streaming-analytics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <LiveStreamingAnalytics />
+    </ProtectedRoute>
+  }
+/>
 
 <Route
   path="/notification-preferences"

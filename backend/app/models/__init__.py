@@ -69,4 +69,6 @@ from app.models.notification_preference import NotificationPreference
 
 from app.models.audio_subtitle import AudioSubtitle
 
+from app.models.live_streaming_analytics import LiveStreamingAnalytics
+
 from app.models.ai_recommendation import AIRecommendation

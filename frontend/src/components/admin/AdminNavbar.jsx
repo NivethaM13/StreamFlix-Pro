@@ -58,6 +58,13 @@ function AdminNavbar() {
 </Link>
 
 
+<Link
+  to="/admin/live-streaming-analytics"
+  className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded"
+>
+  📺 Live Analytics
+</Link>
+
 
         <button
           onClick={() => navigate(-1)}

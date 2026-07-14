@@ -150,6 +150,14 @@ from app.routes.achievement_route import (
     router as achievement_router,
 )
 
+from app.models.live_streaming_analytics import LiveStreamingAnalytics
+
+
+from app.routes.live_streaming_analytics_route import (
+    router as live_streaming_analytics_router,
+)
+
+
 from app.models.language_model import Language
 
 from app.routes.review_route import router as review_router
@@ -216,6 +224,10 @@ app.include_router(achievement_router)
 app.include_router(social_share_router)
 app.include_router(dashboard_router)
 
+
+app.include_router(
+    live_streaming_analytics_router
+)
 
 app.include_router(audio_subtitle_router)
 app.include_router(notification_preference_router)
