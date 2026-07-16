@@ -28,6 +28,11 @@ import EditLanguage from "../pages/language/EditLanguage";
 
 import AnalyticsDashboard from "../pages/admin/contentAnalytics/AnalyticsDashboard";
 
+import RevenueAnalytics from "../pages/admin/RevenueAnalytics";
+
+import AIRecommendationAnalytics from "../pages/admin/AIRecommendationAnalytics";
+
+
 import Genres from "../pages/admin/Genres";
 import AddGenre from "../pages/admin/AddGenre";
 import EditGenre from "../pages/admin/EditGenre";
@@ -203,10 +208,31 @@ function AppRoutes() {
 
 
 <Route
+  path="/admin/ai-recommendation-analytics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <AIRecommendationAnalytics />
+    </ProtectedRoute>
+  }
+/>
+
+
+
+
+<Route
   path="/admin/live-streaming-analytics"
   element={
     <ProtectedRoute allowedRoles={["ADMIN"]}>
       <LiveStreamingAnalytics />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/revenue-analytics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <RevenueAnalytics />
     </ProtectedRoute>
   }
 />

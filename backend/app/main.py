@@ -157,6 +157,19 @@ from app.routes.live_streaming_analytics_route import (
     router as live_streaming_analytics_router,
 )
 
+from app.routes.revenue_analytics_route import (
+    router as revenue_analytics_router,
+)
+
+from app.models.ai_recommendation_analytics import AIRecommendationAnalytics
+
+
+from app.routes.ai_recommendation_analytics_route import (
+    router as ai_recommendation_analytics_router,
+)
+
+
+from app.models.revenue_analytics import RevenueAnalytics
 
 from app.models.language_model import Language
 
@@ -224,10 +237,12 @@ app.include_router(achievement_router)
 app.include_router(social_share_router)
 app.include_router(dashboard_router)
 
-
+app.include_router(revenue_analytics_router)
 app.include_router(
     live_streaming_analytics_router
 )
+app.include_router(ai_recommendation_analytics_router)
+
 
 app.include_router(audio_subtitle_router)
 app.include_router(notification_preference_router)

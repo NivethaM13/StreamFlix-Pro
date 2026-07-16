@@ -71,4 +71,8 @@ from app.models.audio_subtitle import AudioSubtitle
 
 from app.models.live_streaming_analytics import LiveStreamingAnalytics
 
+from app.models.revenue_analytics import RevenueAnalytics
+
+from app.models.ai_recommendation_analytics import AIRecommendationAnalytics
+
 from app.models.ai_recommendation import AIRecommendation

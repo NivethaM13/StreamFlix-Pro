@@ -1,10 +1,15 @@
 import { Link, useNavigate } from "react-router-dom";
-import { FaHome, FaArrowLeft, FaSignOutAlt } from "react-icons/fa";
+import {
+  FaBell,
+  FaSearch,
+  FaSignOutAlt,
+  FaUserCircle,
+} from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
 
 function AdminNavbar() {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
 
   const handleLogout = () => {
     logout();
@@ -12,79 +17,72 @@ function AdminNavbar() {
   };
 
   return (
-    <nav className="bg-zinc-900 text-white px-8 py-4 flex justify-between items-center">
+    <header className="h-20 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between px-8">
 
-      <h1 className="text-2xl font-bold text-red-500">
+      {/* Logo */}
+
+      <Link
+        to="/admin"
+        className="text-3xl font-bold text-red-600"
+      >
         StreamFlix Pro
-      </h1>
+      </Link>
 
-      <div className="flex gap-4 items-center">
-        <Link
-          to="/admin"
-          className="bg-blue-600 px-4 py-2 rounded"
-        >
-          <FaHome className="inline mr-2" />
-          Home
-        </Link>
+      {/* Search */}
 
+      <div className="relative w-[420px]">
 
-        <Link
-  to="/admin/content-scheduler"
-  className="bg-purple-600 px-4 py-2 rounded hover:bg-purple-700"
->
-  📅 Content Scheduler
-</Link>
+        <FaSearch className="absolute left-4 top-4 text-gray-400" />
 
-<Link
-  to="/admin/trailers"
-  className="bg-green-600 px-4 py-2 rounded hover:bg-green-700"
->
-  🎬 Trailer Management
-</Link>
+        <input
+          type="text"
+          placeholder="Search..."
+          className="w-full bg-zinc-900 border border-zinc-700 rounded-xl py-3 pl-12 pr-4 outline-none focus:border-red-500"
+        />
 
-<Link
-  to="/admin/advertisements"
-  className="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded"
->
-  📢 Advertisements
-</Link>
+      </div>
 
+      {/* Right */}
 
-<Link
-  to="/admin/audio-subtitles"
-  className="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded"
->
-  🌍 Audio & Subtitles
-</Link>
+      <div className="flex items-center gap-6">
 
+        <button className="relative hover:text-red-500">
 
-<Link
-  to="/admin/live-streaming-analytics"
-  className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded"
->
-  📺 Live Analytics
-</Link>
+          <FaBell size={22} />
 
+          <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-600 text-xs flex items-center justify-center">
+            3
+          </span>
 
-        <button
-          onClick={() => navigate(-1)}
-          className="bg-gray-600 px-4 py-2 rounded"
-        >
-          <FaArrowLeft className="inline mr-2" />
-          Back
         </button>
+
+        <div className="flex items-center gap-3">
+
+          <FaUserCircle size={30} />
+
+          <div>
+            <p className="font-semibold">
+              {user?.full_name}
+            </p>
+
+            <p className="text-xs text-gray-400">
+              Administrator
+            </p>
+          </div>
+
+        </div>
 
         <button
           onClick={handleLogout}
-          className="bg-red-600 px-4 py-2 rounded"
+          className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg flex items-center gap-2"
         >
-          <FaSignOutAlt className="inline mr-2" />
+          <FaSignOutAlt />
           Logout
         </button>
 
       </div>
 
-    </nav>
+    </header>
   );
 }
 
