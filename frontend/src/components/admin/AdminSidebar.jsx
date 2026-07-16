@@ -63,6 +63,22 @@ function AdminSidebar() {
         <p className="text-gray-500 uppercase text-xs mt-8 mb-2">
           Streaming
         </p>
+<NavLink
+  to="/admin/content-moderation"
+  className={menuClass}
+>
+  🛡 Content Moderation
+</NavLink>
+
+
+
+<NavLink
+  to="/admin/enterprise-analytics"
+  className={menuClass}
+>
+  📊 Enterprise Dashboard
+</NavLink>
+
 
         <NavLink
           to="/admin/live-streaming-analytics"

@@ -168,6 +168,11 @@ from app.routes.ai_recommendation_analytics_route import (
     router as ai_recommendation_analytics_router,
 )
 
+from app.models.enterprise_analytics import EnterpriseAnalytics
+
+from app.routes.enterprise_analytics_route import (
+    router as enterprise_analytics_router,
+)
 
 from app.models.revenue_analytics import RevenueAnalytics
 
@@ -182,6 +187,12 @@ from app.models.trailer import Trailer
 
 from app.routes.trailer_route import (
     router as trailer_router,
+)
+
+from app.models.content_moderation import ContentModeration
+
+from app.routes.content_moderation_route import (
+    router as content_moderation_router,
 )
 
 from app.models.audit_log import AuditLog
@@ -237,12 +248,15 @@ app.include_router(achievement_router)
 app.include_router(social_share_router)
 app.include_router(dashboard_router)
 
+app.include_router(content_moderation_router)
+
 app.include_router(revenue_analytics_router)
 app.include_router(
     live_streaming_analytics_router
 )
 app.include_router(ai_recommendation_analytics_router)
 
+app.include_router(enterprise_analytics_router)
 
 app.include_router(audio_subtitle_router)
 app.include_router(notification_preference_router)

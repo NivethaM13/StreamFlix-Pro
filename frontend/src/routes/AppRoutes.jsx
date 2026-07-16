@@ -18,6 +18,10 @@ import ManagerReviews from "../pages/manager/ManagerReviews";
 import LiveTV from "../pages/user/LiveTV";
 import Analytics from "../pages/admin/Analytics";
 
+import ContentModeration from "../pages/admin/ContentModeration";
+
+import EnterpriseAnalyticsDashboard from "../pages/admin/EnterpriseAnalyticsDashboard";
+
 import ParentalControls from "../pages/parental/ParentalControls";
 import AddParentalControl from "../pages/parental/AddParentalControl";
 import EditParentalControl from "../pages/parental/EditParentalControl";
@@ -217,6 +221,25 @@ function AppRoutes() {
 />
 
 
+<Route
+  path="/admin/enterprise-analytics"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <EnterpriseAnalyticsDashboard />
+    </ProtectedRoute>
+  }
+/>
+
+
+
+<Route
+  path="/admin/content-moderation"
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN"]}>
+      <ContentModeration />
+    </ProtectedRoute>
+  }
+/>
 
 
 <Route

@@ -75,4 +75,8 @@ from app.models.revenue_analytics import RevenueAnalytics
 
 from app.models.ai_recommendation_analytics import AIRecommendationAnalytics
 
+from app.models.content_moderation import ContentModeration
+
+from app.models.enterprise_analytics import EnterpriseAnalytics
+
 from app.models.ai_recommendation import AIRecommendation
